@@ -12,7 +12,9 @@ toy_data_risk <- list(
     example_score              = "medium",
     has_docs_score             = "low",
     has_ex_docs_score          = "low",
-    cmd_check                  = "low"
+    cmd_check                  = "low",
+    has_bug_reports_url_risk   = "low",
+    has_source_control_risk    = "high"
   ),
   
   # Numeric/structural inputs used to compute/display Risk_Value column
@@ -40,7 +42,11 @@ toy_data_risk <- list(
     # Downloads nested as list(total_download = <number>)
     download = list(
       total_download = 12345
-    )
+    ),
+    
+    # Presence fields for the new risk metrics: one present, one absent
+    has_bug_reports_url = "https://example.com/issues",
+    has_source_control  = NULL
   )
 )
 
@@ -49,8 +55,7 @@ toy_data_risk <- list(
 # Test the generate_risk_analysis function
 test_that("generate_risk_analysis works correctly", {
   result <- generate_risk_analysis(toy_data_risk)
-  
-  expect_equal(nrow(result), 11)
+  expect_equal(nrow(result), 14)
   expect_equal(result$Metric[1], "CMD Check")
   expect_equal(result$Risk_Level[1], "low")
   
@@ -78,6 +83,12 @@ test_that("generate_risk_analysis works correctly", {
   expect_equal(result$Metric[9], "Reverse Dependencies Count")
   expect_equal(result$Risk_Level[9], "low")
   
+  expect_equal(result$Metric[12], "Bug Reports URL")
+  expect_equal(result$Risk_Level[12], "low")
+  
+  expect_equal(result$Metric[13], "Source Control")
+  expect_equal(result$Risk_Level[13], "high")
+  
   
   # Check Risk_Value column
   expect_equal(result$Risk_Value[1], "65%")       # check
@@ -89,7 +100,44 @@ test_that("generate_risk_analysis works correctly", {
   expect_equal(result$Risk_Value[7], "100%")          # empty
   expect_equal(result$Risk_Value[8], "87.5%")       # Combined score
   expect_equal(result$Risk_Value[9], "2")       # total_download
+  expect_equal(result$Risk_Value[12], "https://example.com/issues") # bug reports url present
+  expect_equal(result$Risk_Value[13], "N/A")        # source control absent
   
+  # security vulnerabilities row (none present in toy data -> Low risk, count 0)
+  expect_equal(result$Metric[14], "Security Vulnerabilities")
+  expect_equal(result$Risk_Level[14], "Low")
+  expect_equal(result$Risk_Value[14], "0")
+})
+
+test_that("generate_risk_analysis flags High risk when vulnerabilities are present", {
+  toy_data_with_vulns <- toy_data_risk
+  toy_data_with_vulns$results$vulnerabilities <- data.frame(
+    id         = c("RSEC-2023-6", "RSEC-2023-8"),
+    summary    = c("Denial of Service (DoS) vulnerability",
+                   "Denial of Service (DoS) vulnerabilities"),
+    details    = c("d1", "d2"),
+    introduced = c("0.2", "0.2"),
+    fixed      = c("1.8", "1.9.2"),
+    modified   = c("m1", "m2"),
+    published  = c("p1", "p2"),
+    stringsAsFactors = FALSE
+  )
+  
+  result <- generate_risk_analysis(toy_data_with_vulns)
+  
+  expect_equal(result$Metric[14], "Security Vulnerabilities")
+  expect_equal(result$Risk_Level[14], "High")
+  expect_equal(result$Risk_Value[14], "2")
+})
+
+test_that("generate_risk_analysis treats a non-data-frame vulnerabilities slot as none", {
+  toy_data_blank_vulns <- toy_data_risk
+  toy_data_blank_vulns$results$vulnerabilities <- ""
+  
+  result <- generate_risk_analysis(toy_data_blank_vulns)
+  
+  expect_equal(result$Risk_Level[14], "Low")
+  expect_equal(result$Risk_Value[14], "0")
 })
 
 
@@ -384,9 +432,9 @@ test_that("when output_file is NULL and output_format is NULL, default extension
   
   render_calls <- list()
   mockery::stub(wsr, "rmarkdown::render", function(input, output_format, output_file,
-                                          output_dir, envir, params,
-                                          intermediates_dir, knit_root_dir,
-                                          clean, quiet) {
+                                                   output_dir, envir, params,
+                                                   intermediates_dir, knit_root_dir,
+                                                   clean, quiet) {
     render_calls <<- append(render_calls, list(list(
       input = input,
       output_format = output_format,
@@ -491,9 +539,9 @@ test_that("when output_file is a directory, it composes filename inside it with 
   
   render_calls <- list()
   mockery::stub(wsr, "rmarkdown::render", function(input, output_format, output_file,
-                                          output_dir, envir, params,
-                                          intermediates_dir, knit_root_dir,
-                                          clean, quiet) {
+                                                   output_dir, envir, params,
+                                                   intermediates_dir, knit_root_dir,
+                                                   clean, quiet) {
     render_calls <<- append(render_calls, list(list(
       input = input,
       output_format = output_format,
@@ -516,6 +564,50 @@ test_that("when output_file is a directory, it composes filename inside it with 
   expect_equal(call$output_file, "summary_report_mockpkg_0.1.0.html")
 })
 
+
+test_that("when output_format is NULL and extension is unknown, it warns and defaults to .html", {
+  wsr <- risk.assessr::write_summary_report
+  
+  mockery::stub(wsr, "generate_risk_analysis", function(results) list(ok = TRUE))
+  
+  mockery::stub(wsr, "system.file", function(..., package) "/fake/pkg/report_templates/summary.Rmd")
+  mockery::stub(wsr, "rmarkdown::html_document", function(...) "html_document")
+  mockery::stub(wsr, "rmarkdown::md_document", function(...) "md_document")
+  
+  # Treat the supplied file as an existing absolute path so we land on the
+  # extension-inference (output_format = NULL) branch with an unknown extension.
+  mockery::stub(wsr, "dir.exists", function(path) FALSE)
+  mockery::stub(wsr, "fs::is_absolute_path", function(path) TRUE)
+  mockery::stub(wsr, "fs::path_ext_set", function(path, ext) "/reports/report.html")
+  
+  render_calls <- list()
+  mockery::stub(wsr, "rmarkdown::render", function(input, output_format, output_file,
+                                                   output_dir, envir, params,
+                                                   intermediates_dir, knit_root_dir,
+                                                   clean, quiet) {
+    render_calls <<- append(render_calls, list(list(
+      output_format = output_format,
+      output_file = output_file,
+      output_dir = output_dir
+    )))
+    "ok"
+  })
+  
+  # The unknown extension ".xyz" triggers the default switch branch (warning + .html)
+  expect_warning(
+    suppressMessages(
+      wsr(fake_results, output_file = "/reports/report.xyz",
+          output_format = NULL, output_dir = "/ignored")
+    ),
+    regexp = "Unknown extension; defaulting to HTML"
+  )
+  
+  expect_length(render_calls, 1)
+  call <- render_calls[[1]]
+  expect_equal(call$output_format, "html_document")     # corrected to HTML
+  expect_equal(call$output_dir, "/reports")
+  expect_equal(call$output_file, "report.html")         # extension fixed to .html
+})
 
 # Always call the package function the same way
 wsr <- getFromNamespace("write_summary_report", "risk.assessr")
@@ -807,5 +899,4 @@ test_that("explicit format overrides extension; unknown explicit format warns an
   expect_equal(args_B$output_file, "something.html") # corrected extension
   expect_equal(args_B$output_format, "html_fmt_B")
 })
-
 
