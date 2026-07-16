@@ -1,6 +1,6 @@
-b8482cfe5a589700c0b83c56ba2d59c5 *DESCRIPTION
+e1e58a612ad6d27108d33908fadff99e *DESCRIPTION
 6b3e0f1adb385dbdf71da8f02966a616 *NAMESPACE
-7c9ca50b58899e655ab2d4724cb7f0d6 *NEWS.md
+5afe048c90cc53e5894fb3f2724af16c *NEWS.md
 8f39085aa915f9ba662534de93b0a3b5 *R/assess_pkg.R
 9c3d25f30b3ddc623cdbb9d1290a6061 *R/assess_pkg_r_package.R
 f01bb439da4d5980dd09b770c29ee396 *R/badges.R
@@ -49,7 +49,7 @@ bffa3cbd7618325dcec10bf6cdc37b18 *R/risk_assess_pkg_lock_files.R
 5e0da937bb80c1c9d6fb4e00d7359499 *inst/doc/How-to-use-risk.assessr.html
 a2c8aab1b7dc5b86fa1b0503cdef19a1 *inst/doc/Popularity_metric.R
 546f60642484c354a056a585e1e85a28 *inst/doc/Popularity_metric.Rmd
-b6dff46df94686a991706fdef71c2238 *inst/doc/Popularity_metric.html
+ecd1e9ce826e4cf477645d9fbe957819 *inst/doc/Popularity_metric.html
 c224db989278441b9d34663add0c3e0b *inst/doc/Pubmed_data.R
 247c243464aae9e5e33ce8369f245d8f *inst/doc/Pubmed_data.Rmd
 52e39a78a657767ce9b101d198531f1b *inst/doc/Pubmed_data.html
@@ -61,7 +61,7 @@ f9aab51b073669ff9b2b3bf1ba94000e *inst/doc/define_custom_risk_rules.R
 8b6a364d04514f3456dc50e4bbaf9ec7 *inst/doc/define_custom_risk_rules.html
 699b55aaa23734c46b5e9c783bb3a1fc *inst/doc/dependency_tree.R
 3f4fd9807a3446dbea28e38034c4f915 *inst/doc/dependency_tree.Rmd
-bac3d5c3a87e67617183f313bda36bcf *inst/doc/dependency_tree.html
+51bd195406c7e3c10738053a261a5e76 *inst/doc/dependency_tree.html
 94e41a452c894900f55284ad560079e4 *inst/doc/examples.Rmd
 14c21ce5a11211f416bc648399a2a9d9 *inst/doc/examples.html
 613fc8613f1858c33731a95ef0b9fe86 *inst/doc/generate_html_report.R
@@ -266,7 +266,7 @@ dc0e40e579676e317c6615ff8de2596d *man/unpack_tarball.Rd
 afc00303879a8da0d54f9f646357e1a0 *tests/testthat/_snaps/dependency_tree.md
 f7b1385f5a757f0a3fed48aaf66acccd *tests/testthat/helper-skip_conditions.R
 4aba963e28e47a3d4fff92effca49207 *tests/testthat/setup.R
-23d3c3c8e52922fcb84d155df8204dfe *tests/testthat/test-assess_pkg.R
+f9beb2a872096eee33ebbe1d95f6e28d *tests/testthat/test-assess_pkg.R
 81f8e10f7c3a9f2fc2787e730d533cd3 *tests/testthat/test-assess_pkg_r_package.R
 852b676ed9732bce0da4f4fbef37d73b *tests/testthat/test-badges.R
 44b7fa94014c31d8bf654be3266f98c9 *tests/testthat/test-bioconductor_reverse_deps.R
@@ -287,7 +287,7 @@ fbca13f0c890c3d06624c022b5449975 *tests/testthat/test-documentation_metrics.R
 8c633dae1c30b7b7a79c89e8460cda04 *tests/testthat/test-expand_dependency_type_spec.R
 f810e46d8ff402b3644325a1fceab32d *tests/testthat/test-extract_dependency_package_names.R
 82c107ba1cd4053e2d310ccd1161e87f *tests/testthat/test-extract_thresholds.R
-3e3d741da04cf7aa4a6b754a73e1bbf9 *tests/testthat/test-generate_html_report.R
+f316fc620e08690e9bbcda65fa49cfad *tests/testthat/test-generate_html_report.R
 1de690c1bc88f0284c3dd59aab75d047 *tests/testthat/test-generate_traceability_matrix.R
 6737584bd8156578bffb9fe6ac95e651 *tests/testthat/test-get_bioconductor_data.R
 a7490dee24c07cf148e3e6a7a0c875e5 *tests/testthat/test-get_download.R
@@ -300,7 +300,7 @@ a7490dee24c07cf148e3e6a7a0c875e5 *tests/testthat/test-get_download.R
 abe58e5bb80d0f79fc9bf5a20cf00f3f *tests/testthat/test-get_pubmed_data.R
 92f52559f0b628714f1c19d2ff1c80a1 *tests/testthat/test-get_risk_analysis.R
 e3c46210bfd9f646341e154ed2b97969 *tests/testthat/test-get_security_vulnerabilities.R
-1c8af40e4d9a5f47f2f1936ce86fa927 *tests/testthat/test-get_session_dependencies.R
+5c0b801ecb5b52b234899e88db264cba *tests/testthat/test-get_session_dependencies.R
 d0bdbd801865454cc1e3e7204188cda6 *tests/testthat/test-get_suggested_exp_funcs.R
 60e52ca4f82ca551e9c99becf01caac4 *tests/testthat/test-install_package_local.R
 24e04b9209ba968aaa2387c9e81e2729 *tests/testthat/test-modify_description_file.R
@@ -314,7 +314,7 @@ bc0780e1a2bb965274c66a23babf8921 *tests/testthat/test-set_up_pkg.R
 1427b82ed00fc42b3245856bd131c714 *tests/testthat/test-skip_conditions.R
 4a0e8bcebc1c4fe2aef302da93254f4b *tests/testthat/test-unpack_tarball.R
 d4b27fb8b2cd1d6f8304abed79a14c32 *tests/testthat/test-utils.R
-dfde59c47630b4edd4af7cf0aea79a4e *tests/testthat/test-write_summary_report.R
+84834e6d631edc93ffcce29dcf93d68e *tests/testthat/test-write_summary_report.R
 0a023e166d51160da7e6d446ab690437 *vignettes/How-to-use-risk.assessr.Rmd
 546f60642484c354a056a585e1e85a28 *vignettes/Popularity_metric.Rmd
 247c243464aae9e5e33ce8369f245d8f *vignettes/Pubmed_data.Rmd
