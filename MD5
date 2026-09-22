@@ -1,6 +1,6 @@
-e1e58a612ad6d27108d33908fadff99e *DESCRIPTION
-6b3e0f1adb385dbdf71da8f02966a616 *NAMESPACE
-5afe048c90cc53e5894fb3f2724af16c *NEWS.md
+9e5a084644ddaa609a2b4d333cca6289 *DESCRIPTION
+6d72488933a3af14e9a301355bab009c *NAMESPACE
+c8c44b46a1f58262b2174723bec2bcbf *NEWS.md
 8f39085aa915f9ba662534de93b0a3b5 *R/assess_pkg.R
 9c3d25f30b3ddc623cdbb9d1290a6061 *R/assess_pkg_r_package.R
 f01bb439da4d5980dd09b770c29ee396 *R/badges.R
@@ -16,7 +16,8 @@ ffb0535a431a0cc1eac0a9b2a8235b14 *R/capture_cran_warning.R
 f15183206d41411c226f86149ada08aa *R/dependency_tree.R
 4e4563ac39b2850b8b143a61ab2c6d74 *R/documentation_metrics.R
 5b747b57f652bc1142368e28190437ec *R/extract_thresholds.R
-2ab3b5a9611ff662af29869765cac692 *R/generate_html_report.R
+89bf253444d5a998c710ca177949d8e4 *R/generate_html_report.R
+468531e3913d8142c919b5cf2dfd4621 *R/generate_security_vulnerabilities.R
 83410cce062bdd1ea121f599fc73d455 *R/generate_traceability_matrix.R
 10122f45fd3a87e509750c4798804c85 *R/get_bioconductor_data.R
 aa658d8a4a5840a7f65c13f4a30c3c03 *R/get_download.R
@@ -27,7 +28,7 @@ f1680a805105b6a0c24cac3f3e52b3ab *R/get_github_data.R
 eaeb6c18027929e9ae3daf5d07cf805a *R/get_package_host_info.R
 c205a92657b4a5c31e4eb4fce5ef3c06 *R/get_pubmed_data.R
 5d9ecb728e89c78386be2a9ba66d9463 *R/get_risk_analysis.R
-f5e19c4bb7c64f819ab69d624ea5e0f4 *R/get_security_vulnerabilities.R
+1acd31b247b7d4a3bba55f9b2c2722af *R/get_security_vulnerabilities.R
 15354e21e33ec0db3a232bddc8510eb8 *R/get_session_dependencies.R
 86fb29c967279147a9737be0c929f4a2 *R/get_suggested_exp_funcs.R
 d424160788db92056d8af3c044446a3a *R/globals.R
@@ -76,9 +77,9 @@ a8fa996074f9d19109b995c389637fbd *inst/doc/get-package-host.html
 7bb3574f57eb10ef7d1703b90328fd6f *inst/doc/risk.assessr_metric.R
 995fb2d461682ea54ab3242613bebcb2 *inst/doc/risk.assessr_metric.Rmd
 c5242c34ed8bd872ea00c3d133b34335 *inst/doc/risk.assessr_metric.html
-9699642a9b3dd261d021a80f890f215d *inst/doc/security_vulnerabilities.R
-19306f53e749b6c3ac3315acfa0d0ec3 *inst/doc/security_vulnerabilities.Rmd
-7ae42a55d40aab308ca415f68b383947 *inst/doc/security_vulnerabilities.html
+5b5f625ab1d3ac700f2c6899680dea0b *inst/doc/security_vulnerabilities.R
+3aeb009c2fa51a82f1025a9affa66555 *inst/doc/security_vulnerabilities.Rmd
+7565a6fe65bedc0b7496955b5473345a *inst/doc/security_vulnerabilities.html
 f1642e49c0409b017cb988ec3ec6a976 *inst/examples/assessr.R
 6d7c6df951e96b367f54e0233bb110a3 *inst/examples/risk_report_ggplot2_3.5.2.html
 49bc5c3105fdd5708546c628e9ac5fc7 *inst/report_templates/risk_report_template.Rmd
@@ -191,6 +192,7 @@ dc1a093d55e07a0effc9c8362676fb3f *man/generate_html_report.Rd
 959f03de75983362b5ef2f4ed56d2479 *man/generate_risk_analysis.Rd
 c4bebd099b7698a2b8efb7d2cf061763 *man/generate_risk_details.Rd
 04be6cf7c2ac8a2fc21cbafe2be2c1fa *man/generate_risk_summary.Rd
+f6a85fec54822cf36dfa60d60f5e52c4 *man/generate_security_vulnerabilities.Rd
 3921cd35611f2aafa2370b91a6f21645 *man/generate_trace_matrix_section.Rd
 60e41ad96f46041036d07837883a778c *man/generate_traceability_matrix.Rd
 4c3d811ee3a0c5a7f8cfdcea18619a4f *man/generate_vulnerabilities_section.Rd
@@ -227,7 +229,7 @@ be2e8fa921c641f5be507dacec9807cc *man/get_rd_sections.Rd
 eaabb7378691e9b3745dbbf4f6144e01 *man/get_risk_definition.Rd
 4fbca2bf051c06750329a62e8af51a37 *man/get_risk_metadata.Rd
 294b395670c2d314f0495e992aa9758c *man/get_s3_method.Rd
-9c43c65a9a839eb49a5a6cfcfe2cbcb4 *man/get_security_vulnerabilities.Rd
+a7c0ae3a3b96297d792f657382662ac6 *man/get_security_vulnerabilities.Rd
 57fcd0d7e7f3dc8a30be5c9a6927ee33 *man/get_session_dependencies.Rd
 95756b4a11950f6205e6e7bca7da9e9c *man/get_suggested_exp_funcs.Rd
 5ac039e944b0187c409e7f862570fb55 *man/get_versions.Rd
@@ -288,6 +290,7 @@ fbca13f0c890c3d06624c022b5449975 *tests/testthat/test-documentation_metrics.R
 f810e46d8ff402b3644325a1fceab32d *tests/testthat/test-extract_dependency_package_names.R
 82c107ba1cd4053e2d310ccd1161e87f *tests/testthat/test-extract_thresholds.R
 f316fc620e08690e9bbcda65fa49cfad *tests/testthat/test-generate_html_report.R
+11af456243de747447bf0e9d1130322f *tests/testthat/test-generate_security_vulnerabilities.R
 1de690c1bc88f0284c3dd59aab75d047 *tests/testthat/test-generate_traceability_matrix.R
 6737584bd8156578bffb9fe6ac95e651 *tests/testthat/test-get_bioconductor_data.R
 a7490dee24c07cf148e3e6a7a0c875e5 *tests/testthat/test-get_download.R
@@ -327,4 +330,4 @@ ffd383115bfc749783213bf8f4116683 *vignettes/generate_html_report.Rmd
 dbde166773dd3d7ef8cfc4b29f267d01 *vignettes/get-available-version.Rmd
 d875a6163edd6378bb76da5131b4247a *vignettes/get-package-host.Rmd
 995fb2d461682ea54ab3242613bebcb2 *vignettes/risk.assessr_metric.Rmd
-19306f53e749b6c3ac3315acfa0d0ec3 *vignettes/security_vulnerabilities.Rmd
+3aeb009c2fa51a82f1025a9affa66555 *vignettes/security_vulnerabilities.Rmd

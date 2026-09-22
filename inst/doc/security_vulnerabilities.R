@@ -12,6 +12,14 @@ library(risk.assessr)
 # vulns
 
 ## ----message=FALSE, warning=FALSE, eval=FALSE---------------------------------
+# results <- generate_security_vulnerabilities(
+#    "commonmark",
+#    pkg_ver = "1.7"
+# )
+# 
+# print(results)
+
+## ----message=FALSE, warning=FALSE, eval=FALSE---------------------------------
 # result <- risk_assess_pkg(package = "commonmark", version = "1.7")
 # result$results$vulnerabilities
 
