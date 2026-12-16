@@ -1,6 +1,7 @@
 test_that("running tm for created package in tar file with no notes", {
   skip_on_cran()
   skip_if_repo_unavailable()
+  local_offline_network()
   dp <- system.file("test-data", "stringr-1.5.1.tar.gz",
                     package = "risk.assessr")
   skip_if_test_data_missing(dp)
@@ -66,9 +67,10 @@ test_that("running tm for created package in tar file with no notes", {
 test_that("running tm for created package in tar file with no tests", {
   skip_on_cran()
   skip_if_repo_unavailable()
+  local_offline_network()
   
   # Copy test package to a temp file
-  dp_orig <- system.file("test-data", 
+  dp_orig <- system.file("test-data",
                          "test.package.0004_0.1.0.tar.gz", 
                          package = "risk.assessr")
   skip_if_test_data_missing(dp_orig)
@@ -143,6 +145,7 @@ test_that("running tm for created package in tar file with no tests", {
 test_that("running tm for created package in tar file with no R directory", {
   skip_on_cran()
   skip_if_repo_unavailable()
+  local_offline_network()
   
   dp_orig <- system.file("test-data",
                          "test.package.0006_0.1.0.tar.gz", 
@@ -216,6 +219,7 @@ test_that("running tm for created package in tar file with no R directory", {
 test_that("running tm for created package in tar file with empty R directory", {
   skip_on_cran()
   skip_if_repo_unavailable()
+  local_offline_network()
   
   dp_orig <- system.file("test-data",
                          "test.package.0005_0.1.0.tar.gz", 
@@ -1334,9 +1338,8 @@ test_that("create_traceability_matrix returns empty TM and emits 'unsuccessful' 
   # the test intent explicit.
   mockery::stub(
     create_traceability_matrix,
-    "as.data.frame.table",
-    function(...) data.frame(other = c("a", "b"), Freq = c(1, 2),
-                             stringsAsFactors = FALSE)
+    "coverage_to_join_df",
+    function(...) NULL
   )
   
   msgs <- testthat::capture_messages(
@@ -1408,11 +1411,11 @@ test_that("create_traceability_matrix failure-branch message interpolates pkg_na
   mockery::stub(create_traceability_matrix, "get_func_descriptions",          function(pkg) list(fun1 = "desc1"))
   mockery::stub(create_traceability_matrix, "fine_grained_tms",               function(tm, pkg) list(tm = tm))
   
-  # Empty data frame -> no Var1 column -> cl_exists == FALSE.
+  # No Var1 column -> coverage_to_join_df() returns NULL.
   mockery::stub(
     create_traceability_matrix,
-    "as.data.frame.table",
-    function(...) data.frame()
+    "coverage_to_join_df",
+    function(...) NULL
   )
   
   msgs <- testthat::capture_messages(

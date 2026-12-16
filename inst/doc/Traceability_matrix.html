@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -410,6 +411,17 @@ coverage.</p>
 <h3>Experimental functions</h3>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>stringr<span class="sc">$</span>tm_list<span class="sc">$</span>function_type<span class="sc">$</span>experimental</span></code></pre></div>
 </div>
+</div>
+<div id="packages-with-multiple-testing-frameworks" class="section level2">
+<h2>Packages with multiple testing frameworks</h2>
+<p>When a package uses more than one testing framework (for example
+<code>testthat</code> and <code>RUnit</code>), <code>test.assessr</code>
+returns one coverage result per framework. The traceability matrix then
+reports <code>coverage_percent</code> as the highest coverage any
+framework achieves for each script, and adds one
+<code>coverage_percent_&lt;framework&gt;</code> column per framework.
+The overall package coverage is the mean of the per-framework totals.
+Single-framework packages are unaffected.</p>
 </div>
 
 

@@ -68,9 +68,8 @@ generate_html_report <- function(assessment_results, output_dir = NULL) {
   
   # set up data for checking if trace_matrix is empty
   if (isTRUE(assessment_results$covr_list$multi_framework)) {
-    total_coverage <- assessment_results$covr_list$total_cov * 100
-    first_fw <- assessment_results$covr_list$frameworks[[1]]
-    file_coverage <- assessment_results$covr_list$results[[first_fw]]$res_cov$coverage$filecoverage
+    total_coverage <- compute_total_covr(assessment_results$covr_list) * 100
+    file_coverage <- get_first_filecoverage(assessment_results$covr_list)
   } else {
     total_coverage <- assessment_results$covr_list$res_cov$coverage$totalcoverage
     file_coverage <- assessment_results$covr_list$res_cov$coverage$filecoverage
@@ -230,7 +229,8 @@ generate_html_report <- function(assessment_results, output_dir = NULL) {
           input = template_path,
           output_file = output_file,
           output_options = list(css = system.file("report_templates/styles.css", 
-                                                  package = "risk.assessr")),
+                                                  package = "risk.assessr"),
+                                mathjax = NULL),
           envir = report_env,
           quiet = TRUE
         )
